@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>💱 Currency Converter</h1>
+        <p class="subtitle">Convert currency in real-time</p>
+
+        <div class="input-group">
+            <label>Amount</label>
+            <input type="number" id="amount" placeholder="Enter amount" value="1" min="0" step="0.01">
+        </div>
+
+        <div class="currency-row">
+            <div class="input-group">
+                <label>From</label>
+                <select id="fromCurrency">
+                    <option value="AED">AED - UAE Dirham</option>
+                    <option value="AFN">AFN - Afghan Afghani</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                    <option value="BDT">BDT - Bangladeshi Taka</option>
+                    <option value="BHD">BHD - Bahraini Dinar</option>
+                    <option value="BND">BND - Brunei Dollar</option>
+                    <option value="BTN">BTN - Bhutanese Ngultrum</option>
+                    <option value="CAD">CAD - Canadian Dollar</option>
+                    <option value="CNY">CNY - Chinese Yuan</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="GBP">GBP - British Pound</option>
+                    <option value="HKD">HKD - Hong Kong Dollar</option>
+                    <option value="IDR">IDR - Indonesian Rupiah</option>
+                    <option value="ILS">ILS - Israeli Shekel</option>
+                    <option value="INR">INR - Indian Rupee</option>
+                    <option value="IQD">IQD - Iraqi Dinar</option>
+                    <option value="IRR">IRR - Iranian Rial</option>
+                    <option value="JOD">JOD - Jordanian Dinar</option>
+                    <option value="JPY">JPY - Japanese Yen</option>
+                    <option value="KGS">KGS - Kyrgyzstani Som</option>
+                    <option value="KHR">KHR - Cambodian Riel</option>
+                    <option value="KRW">KRW - South Korean Won</option>
+                    <option value="KWD">KWD - Kuwaiti Dinar</option>
+                    <option value="KZT">KZT - Kazakhstani Tenge</option>
+                    <option value="LAK">LAK - Lao Kip</option>
+                    <option value="LBP">LBP - Lebanese Pound</option>
+                    <option value="LKR">LKR - Sri Lankan Rupee</option>
+                    <option value="MMK">MMK - Myanmar Kyat</option>
+                    <option value="MNT">MNT - Mongolian Tugrik</option>
+                    <option value="MVR">MVR - Maldivian Rufiyaa</option>
+                    <option value="MYR">MYR - Malaysian Ringgit</option>
+                    <option value="NPR">NPR - Nepalese Rupee</option>
+                    <option value="OMR">OMR - Omani Rial</option>
+                    <option value="PHP">PHP - Philippine Peso</option>
+                    <option value="PKR">PKR - Pakistani Rupee</option>
+                    <option value="QAR">QAR - Qatari Riyal</option>
+                    <option value="RUB">RUB - Russian Ruble</option>
+                    <option value="SAR">SAR - Saudi Riyal</option>
+                    <option value="SGD">SGD - Singapore Dollar</option>
+                    <option value="SYP">SYP - Syrian Pound</option>
+                    <option value="TJS">TJS - Tajikistani Somoni</option>
+                    <option value="TMT">TMT - Turkmenistani Manat</option>
+                    <option value="THB">THB - Thai Baht</option>
+                    <option value="TRY">TRY - Turkish Lira</option>
+                    <option value="TWD">TWD - Taiwan Dollar</option>
+                    <option value="USD" selected>USD - US Dollar</option>
+                    <option value="UZS">UZS - Uzbekistani Som</option>
+                    <option value="VND">VND - Vietnamese Dong</option>
+                    <option value="YER">YER - Yemeni Rial</option>
+                    <option value="ZAR">ZAR - South African Rand</option>
+                </select>
+            </div>
+
+            <button class="swap-btn" id="swapBtn">⇄</button>
+
+            <div class="input-group">
+                <label>To</label>
+                <select id="toCurrency">
+                    <option value="AED">AED - UAE Dirham</option>
+                    <option value="AFN">AFN - Afghan Afghani</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                    <option value="BDT">BDT - Bangladeshi Taka</option>
+                    <option value="BHD">BHD - Bahraini Dinar</option>
+                    <option value="BND">BND - Brunei Dollar</option>
+                    <option value="BTN">BTN - Bhutanese Ngultrum</option>
+                    <option value="CAD">CAD - Canadian Dollar</option>
+                    <option value="CNY">CNY - Chinese Yuan</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="GBP">GBP - British Pound</option>
+                    <option value="HKD">HKD - Hong Kong Dollar</option>
+                    <option value="IDR">IDR - Indonesian Rupiah</option>
+                    <option value="ILS">ILS - Israeli Shekel</option>
+                    <option value="INR">INR - Indian Rupee</option>
+                    <option value="IQD">IQD - Iraqi Dinar</option>
+                    <option value="IRR">IRR - Iranian Rial</option>
+                    <option value="JOD">JOD - Jordanian Dinar</option>
+                    <option value="JPY">JPY - Japanese Yen</option>
+                    <option value="KGS" selected>KGS - Kyrgyzstani Som</option>
+                    <option value="KHR">KHR - Cambodian Riel</option>
+                    <option value="KRW">KRW - South Korean Won</option>
+                    <option value="KWD">KWD - Kuwaiti Dinar</option>
+                    <option value="KZT">KZT - Kazakhstani Tenge</option>
+                    <option value="LAK">LAK - Lao Kip</option>
+                    <option value="LBP">LBP - Lebanese Pound</option>
+                    <option value="LKR">LKR - Sri Lankan Rupee</option>
+                    <option value="MMK">MMK - Myanmar Kyat</option>
+                    <option value="MNT">MNT - Mongolian Tugrik</option>
+                    <option value="MVR">MVR - Maldivian Rufiyaa</option>
+                    <option value="MYR">MYR - Malaysian Ringgit</option>
+                    <option value="NPR">NPR - Nepalese Rupee</option>
+                    <option value="OMR">OMR - Omani Rial</option>
+                    <option value="PHP">PHP - Philippine Peso</option>
+                    <option value="PKR">PKR - Pakistani Rupee</option>
+                    <option value="QAR">QAR - Qatari Riyal</option>
+                    <option value="RUB">RUB - Russian Ruble</option>
+                    <option value="SAR">SAR - Saudi Riyal</option>
+                    <option value="SGD">SGD - Singapore Dollar</option>
+                    <option value="SYP">SYP - Syrian Pound</option>
+                    <option value="TJS">TJS - Tajikistani Somoni</option>
+                    <option value="TMT">TMT - Turkmenistani Manat</option>
+                    <option value="THB">THB - Thai Baht</option>
+                    <option value="TRY">TRY - Turkish Lira</option>
+                    <option value="TWD">TWD - Taiwan Dollar</option>
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="UZS">UZS - Uzbekistani Som</option>
+                    <option value="VND">VND - Vietnamese Dong</option>
+                    <option value="YER">YER - Yemeni Rial</option>
+                    <option value="ZAR">ZAR - South African Rand</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="convert-btn" id="convertBtn">Convert</button>
+
+        <div class="loading" id="loading">Converting...</div>
+        <div class="error" id="error"></div>
+
+        <div class="result" id="result">
+            <div class="result-amount" id="resultAmount"></div>
+            <div class="result-text" id="resultText"></div>
+        </div>
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
